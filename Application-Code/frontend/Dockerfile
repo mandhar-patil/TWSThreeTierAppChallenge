@@ -4,7 +4,8 @@ COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts
 COPY public ./public
 COPY src ./src
-ENV REACT_APP_BACKEND_URL=/api/tasks
+ARG REACT_APP_BACKEND_URL=/api/tasks
+ENV REACT_APP_BACKEND_URL=$REACT_APP_BACKEND_URL
 ENV CI=false
 RUN npm run build
 
